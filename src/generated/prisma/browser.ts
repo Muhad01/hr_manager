@@ -62,3 +62,28 @@ export type Document = Prisma.DocumentModel
  * 
  */
 export type Notification = Prisma.NotificationModel
+/**
+ * Model JobPosting
+ * 
+ */
+export type JobPosting = Prisma.JobPostingModel
+/**
+ * Model Candidate
+ * 
+ */
+export type Candidate = Prisma.CandidateModel
+/**
+ * Model Payroll
+ * 
+ */
+export type Payroll = Prisma.PayrollModel
+/**
+ * Model ReviewCycle
+ * 
+ */
+export type ReviewCycle = Prisma.ReviewCycleModel
+/**
+ * Model PerformanceReview
+ * 
+ */
+export type PerformanceReview = Prisma.PerformanceReviewModel

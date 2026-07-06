@@ -184,6 +184,7 @@ export type DepartmentWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Department"> | Date | string
   manager?: Prisma.XOR<Prisma.EmployeeNullableScalarRelationFilter, Prisma.EmployeeWhereInput> | null
   employees?: Prisma.EmployeeListRelationFilter
+  jobPostings?: Prisma.JobPostingListRelationFilter
 }
 
 export type DepartmentOrderByWithRelationInput = {
@@ -194,6 +195,7 @@ export type DepartmentOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   manager?: Prisma.EmployeeOrderByWithRelationInput
   employees?: Prisma.EmployeeOrderByRelationAggregateInput
+  jobPostings?: Prisma.JobPostingOrderByRelationAggregateInput
 }
 
 export type DepartmentWhereUniqueInput = Prisma.AtLeast<{
@@ -207,6 +209,7 @@ export type DepartmentWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Department"> | Date | string
   manager?: Prisma.XOR<Prisma.EmployeeNullableScalarRelationFilter, Prisma.EmployeeWhereInput> | null
   employees?: Prisma.EmployeeListRelationFilter
+  jobPostings?: Prisma.JobPostingListRelationFilter
 }, "id" | "name" | "managerId">
 
 export type DepartmentOrderByWithAggregationInput = {
@@ -238,6 +241,7 @@ export type DepartmentCreateInput = {
   updatedAt?: Date | string
   manager?: Prisma.EmployeeCreateNestedOneWithoutManagedDeptInput
   employees?: Prisma.EmployeeCreateNestedManyWithoutDepartmentInput
+  jobPostings?: Prisma.JobPostingCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUncheckedCreateInput = {
@@ -247,6 +251,7 @@ export type DepartmentUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   employees?: Prisma.EmployeeUncheckedCreateNestedManyWithoutDepartmentInput
+  jobPostings?: Prisma.JobPostingUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUpdateInput = {
@@ -256,6 +261,7 @@ export type DepartmentUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   manager?: Prisma.EmployeeUpdateOneWithoutManagedDeptNestedInput
   employees?: Prisma.EmployeeUpdateManyWithoutDepartmentNestedInput
+  jobPostings?: Prisma.JobPostingUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUncheckedUpdateInput = {
@@ -265,6 +271,7 @@ export type DepartmentUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employees?: Prisma.EmployeeUncheckedUpdateManyWithoutDepartmentNestedInput
+  jobPostings?: Prisma.JobPostingUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentCreateManyInput = {
@@ -371,12 +378,29 @@ export type DepartmentUncheckedUpdateOneWithoutManagerNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutManagerInput, Prisma.DepartmentUpdateWithoutManagerInput>, Prisma.DepartmentUncheckedUpdateWithoutManagerInput>
 }
 
+export type DepartmentCreateNestedOneWithoutJobPostingsInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutJobPostingsInput, Prisma.DepartmentUncheckedCreateWithoutJobPostingsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutJobPostingsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+}
+
+export type DepartmentUpdateOneWithoutJobPostingsNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutJobPostingsInput, Prisma.DepartmentUncheckedCreateWithoutJobPostingsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutJobPostingsInput
+  upsert?: Prisma.DepartmentUpsertWithoutJobPostingsInput
+  disconnect?: Prisma.DepartmentWhereInput | boolean
+  delete?: Prisma.DepartmentWhereInput | boolean
+  connect?: Prisma.DepartmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutJobPostingsInput, Prisma.DepartmentUpdateWithoutJobPostingsInput>, Prisma.DepartmentUncheckedUpdateWithoutJobPostingsInput>
+}
+
 export type DepartmentCreateWithoutEmployeesInput = {
   id?: string
   name: string
   createdAt?: Date | string
   updatedAt?: Date | string
   manager?: Prisma.EmployeeCreateNestedOneWithoutManagedDeptInput
+  jobPostings?: Prisma.JobPostingCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUncheckedCreateWithoutEmployeesInput = {
@@ -385,6 +409,7 @@ export type DepartmentUncheckedCreateWithoutEmployeesInput = {
   managerId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  jobPostings?: Prisma.JobPostingUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentCreateOrConnectWithoutEmployeesInput = {
@@ -398,6 +423,7 @@ export type DepartmentCreateWithoutManagerInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   employees?: Prisma.EmployeeCreateNestedManyWithoutDepartmentInput
+  jobPostings?: Prisma.JobPostingCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUncheckedCreateWithoutManagerInput = {
@@ -406,6 +432,7 @@ export type DepartmentUncheckedCreateWithoutManagerInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   employees?: Prisma.EmployeeUncheckedCreateNestedManyWithoutDepartmentInput
+  jobPostings?: Prisma.JobPostingUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentCreateOrConnectWithoutManagerInput = {
@@ -430,6 +457,7 @@ export type DepartmentUpdateWithoutEmployeesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   manager?: Prisma.EmployeeUpdateOneWithoutManagedDeptNestedInput
+  jobPostings?: Prisma.JobPostingUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUncheckedUpdateWithoutEmployeesInput = {
@@ -438,6 +466,7 @@ export type DepartmentUncheckedUpdateWithoutEmployeesInput = {
   managerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobPostings?: Prisma.JobPostingUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUpsertWithoutManagerInput = {
@@ -457,11 +486,65 @@ export type DepartmentUpdateWithoutManagerInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employees?: Prisma.EmployeeUpdateManyWithoutDepartmentNestedInput
+  jobPostings?: Prisma.JobPostingUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUncheckedUpdateWithoutManagerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  employees?: Prisma.EmployeeUncheckedUpdateManyWithoutDepartmentNestedInput
+  jobPostings?: Prisma.JobPostingUncheckedUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentCreateWithoutJobPostingsInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  manager?: Prisma.EmployeeCreateNestedOneWithoutManagedDeptInput
+  employees?: Prisma.EmployeeCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentUncheckedCreateWithoutJobPostingsInput = {
+  id?: string
+  name: string
+  managerId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  employees?: Prisma.EmployeeUncheckedCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentCreateOrConnectWithoutJobPostingsInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutJobPostingsInput, Prisma.DepartmentUncheckedCreateWithoutJobPostingsInput>
+}
+
+export type DepartmentUpsertWithoutJobPostingsInput = {
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutJobPostingsInput, Prisma.DepartmentUncheckedUpdateWithoutJobPostingsInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutJobPostingsInput, Prisma.DepartmentUncheckedCreateWithoutJobPostingsInput>
+  where?: Prisma.DepartmentWhereInput
+}
+
+export type DepartmentUpdateToOneWithWhereWithoutJobPostingsInput = {
+  where?: Prisma.DepartmentWhereInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutJobPostingsInput, Prisma.DepartmentUncheckedUpdateWithoutJobPostingsInput>
+}
+
+export type DepartmentUpdateWithoutJobPostingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  manager?: Prisma.EmployeeUpdateOneWithoutManagedDeptNestedInput
+  employees?: Prisma.EmployeeUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateWithoutJobPostingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  managerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employees?: Prisma.EmployeeUncheckedUpdateManyWithoutDepartmentNestedInput
@@ -474,10 +557,12 @@ export type DepartmentUncheckedUpdateWithoutManagerInput = {
 
 export type DepartmentCountOutputType = {
   employees: number
+  jobPostings: number
 }
 
 export type DepartmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   employees?: boolean | DepartmentCountOutputTypeCountEmployeesArgs
+  jobPostings?: boolean | DepartmentCountOutputTypeCountJobPostingsArgs
 }
 
 /**
@@ -497,6 +582,13 @@ export type DepartmentCountOutputTypeCountEmployeesArgs<ExtArgs extends runtime.
   where?: Prisma.EmployeeWhereInput
 }
 
+/**
+ * DepartmentCountOutputType without action
+ */
+export type DepartmentCountOutputTypeCountJobPostingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JobPostingWhereInput
+}
+
 
 export type DepartmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -506,6 +598,7 @@ export type DepartmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   updatedAt?: boolean
   manager?: boolean | Prisma.Department$managerArgs<ExtArgs>
   employees?: boolean | Prisma.Department$employeesArgs<ExtArgs>
+  jobPostings?: boolean | Prisma.Department$jobPostingsArgs<ExtArgs>
   _count?: boolean | Prisma.DepartmentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["department"]>
 
@@ -539,6 +632,7 @@ export type DepartmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs
 export type DepartmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   manager?: boolean | Prisma.Department$managerArgs<ExtArgs>
   employees?: boolean | Prisma.Department$employeesArgs<ExtArgs>
+  jobPostings?: boolean | Prisma.Department$jobPostingsArgs<ExtArgs>
   _count?: boolean | Prisma.DepartmentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type DepartmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -553,6 +647,7 @@ export type $DepartmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
   objects: {
     manager: Prisma.$EmployeePayload<ExtArgs> | null
     employees: Prisma.$EmployeePayload<ExtArgs>[]
+    jobPostings: Prisma.$JobPostingPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -956,6 +1051,7 @@ export interface Prisma__DepartmentClient<T, Null = never, ExtArgs extends runti
   readonly [Symbol.toStringTag]: "PrismaPromise"
   manager<T extends Prisma.Department$managerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$managerArgs<ExtArgs>>): Prisma.Prisma__EmployeeClient<runtime.Types.Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   employees<T extends Prisma.Department$employeesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$employeesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  jobPostings<T extends Prisma.Department$jobPostingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$jobPostingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobPostingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1224,7 +1320,6 @@ export type DepartmentCreateManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * The data used to create many Departments.
    */
   data: Prisma.DepartmentCreateManyInput | Prisma.DepartmentCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
@@ -1243,7 +1338,6 @@ export type DepartmentCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
    * The data used to create many Departments.
    */
   data: Prisma.DepartmentCreateManyInput | Prisma.DepartmentCreateManyInput[]
-  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */
@@ -1431,6 +1525,30 @@ export type Department$employeesArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.EmployeeScalarFieldEnum | Prisma.EmployeeScalarFieldEnum[]
+}
+
+/**
+ * Department.jobPostings
+ */
+export type Department$jobPostingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the JobPosting
+   */
+  select?: Prisma.JobPostingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the JobPosting
+   */
+  omit?: Prisma.JobPostingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobPostingInclude<ExtArgs> | null
+  where?: Prisma.JobPostingWhereInput
+  orderBy?: Prisma.JobPostingOrderByWithRelationInput | Prisma.JobPostingOrderByWithRelationInput[]
+  cursor?: Prisma.JobPostingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JobPostingScalarFieldEnum | Prisma.JobPostingScalarFieldEnum[]
 }
 
 /**

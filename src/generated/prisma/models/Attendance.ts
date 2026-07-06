@@ -490,7 +490,6 @@ export type AttendanceCreateOrConnectWithoutEmployeeInput = {
 
 export type AttendanceCreateManyEmployeeInputEnvelope = {
   data: Prisma.AttendanceCreateManyEmployeeInput | Prisma.AttendanceCreateManyEmployeeInput[]
-  skipDuplicates?: boolean
 }
 
 export type AttendanceUpsertWithWhereUniqueWithoutEmployeeInput = {
@@ -1314,7 +1313,6 @@ export type AttendanceCreateManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * The data used to create many Attendances.
    */
   data: Prisma.AttendanceCreateManyInput | Prisma.AttendanceCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
@@ -1333,7 +1331,6 @@ export type AttendanceCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
    * The data used to create many Attendances.
    */
   data: Prisma.AttendanceCreateManyInput | Prisma.AttendanceCreateManyInput[]
-  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

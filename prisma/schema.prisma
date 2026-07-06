@@ -4,7 +4,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
 }
 
 // ─── Enums ───────────────────────────────────────────────────────────────────
@@ -37,6 +37,18 @@ enum LeaveRequestStatus {
   CANCELLED
 }
 
+enum JobPostingStatus {
+  OPEN
+  CLOSED
+}
+
+enum CandidateStatus {
+  NEW
+  SCREENING
+  SHORTLISTED
+  REJECTED
+}
+
 // ─── Phase 1 Models ──────────────────────────────────────────────────────────
 
 // Only employees.user_id → users exists as a FK to avoid circular FK deadlock
@@ -60,6 +72,7 @@ model Department {
   managerId String?    @unique @map("manager_id")
   manager   Employee?  @relation("DeptManager", fields: [managerId], references: [id])
   employees Employee[] @relation("DeptEmployees")
+  jobPostings JobPosting[]
   createdAt DateTime   @default(now()) @map("created_at")
   updatedAt DateTime   @updatedAt @map("updated_at")
 
@@ -95,7 +108,7 @@ model Attendance {
   id         String           @id @default(cuid())
   employeeId String           @map("employee_id")
   employee   Employee         @relation(fields: [employeeId], references: [id], onDelete: Cascade)
-  date       DateTime         @db.Date
+  date       DateTime
   clockIn    DateTime?        @map("clock_in")
   clockOut   DateTime?        @map("clock_out")
   status     AttendanceStatus @default(PRESENT)
@@ -142,8 +155,8 @@ model LeaveRequest {
   employee    Employee           @relation(fields: [employeeId], references: [id], onDelete: Cascade)
   leaveTypeId String             @map("leave_type_id")
   leaveType   LeaveType          @relation(fields: [leaveTypeId], references: [id])
-  startDate   DateTime           @map("start_date") @db.Date
-  endDate     DateTime           @map("end_date") @db.Date
+  startDate   DateTime           @map("start_date")
+  endDate     DateTime           @map("end_date")
   days        Int
   reason      String?
   status      LeaveRequestStatus @default(PENDING)
@@ -182,4 +195,41 @@ model Notification {
   createdAt DateTime @default(now()) @map("created_at")
 
   @@map("notifications")
+}
+
+// ─── Phase 3 Models (AI Resume Screener) ─────────────────────────────────────
+
+model JobPosting {
+  id           String           @id @default(cuid())
+  title        String
+  description  String
+  requirements String?
+  departmentId String?          @map("department_id")
+  department   Department?      @relation(fields: [departmentId], references: [id])
+  status       JobPostingStatus @default(OPEN)
+  candidates   Candidate[]
+  createdAt    DateTime         @default(now()) @map("created_at")
+  updatedAt    DateTime         @updatedAt @map("updated_at")
+
+  @@map("job_postings")
+}
+
+model Candidate {
+  id                String          @id @default(cuid())
+  jobPostingId      String          @map("job_posting_id")
+  jobPosting        JobPosting      @relation(fields: [jobPostingId], references: [id], onDelete: Cascade)
+  name              String
+  email             String
+  resumeUrl         String?         @map("resume_url")
+  resumeText        String?         @map("resume_text")
+  aiMatchScore      Float?          @map("ai_match_score")
+  aiSummary         String?         @map("ai_summary")
+  aiSkills          String?         @map("ai_skills")
+  aiExperienceYears Float?          @map("ai_experience_years")
+  aiEducation       String?         @map("ai_education")
+  status            CandidateStatus @default(NEW)
+  createdAt         DateTime        @default(now()) @map("created_at")
+  updatedAt         DateTime        @updatedAt @map("updated_at")
+
+  @@map("candidates")
 }

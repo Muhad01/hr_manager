@@ -24,7 +24,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
         // Lazy-load Prisma and bcrypt to avoid Node.js module errors in Edge Runtime.
         // These are only needed at sign-in time, not on every request in the proxy.
-        const [{ prisma }, bcrypt] = await Promise.all([
+        const [{ prisma }, { compare }] = await Promise.all([
           import("@/lib/db"),
           import("bcryptjs"),
         ]);
@@ -35,7 +35,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
         if (!user) return null;
 
-        const passwordMatch = await bcrypt.compare(
+        const passwordMatch = await compare(
           credentials.password as string,
           user.passwordHash
         );

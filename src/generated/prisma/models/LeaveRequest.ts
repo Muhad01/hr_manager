@@ -664,7 +664,6 @@ export type LeaveRequestCreateOrConnectWithoutEmployeeInput = {
 
 export type LeaveRequestCreateManyEmployeeInputEnvelope = {
   data: Prisma.LeaveRequestCreateManyEmployeeInput | Prisma.LeaveRequestCreateManyEmployeeInput[]
-  skipDuplicates?: boolean
 }
 
 export type LeaveRequestUpsertWithWhereUniqueWithoutEmployeeInput = {
@@ -739,7 +738,6 @@ export type LeaveRequestCreateOrConnectWithoutLeaveTypeInput = {
 
 export type LeaveRequestCreateManyLeaveTypeInputEnvelope = {
   data: Prisma.LeaveRequestCreateManyLeaveTypeInput | Prisma.LeaveRequestCreateManyLeaveTypeInput[]
-  skipDuplicates?: boolean
 }
 
 export type LeaveRequestUpsertWithWhereUniqueWithoutLeaveTypeInput = {
@@ -1656,7 +1654,6 @@ export type LeaveRequestCreateManyArgs<ExtArgs extends runtime.Types.Extensions.
    * The data used to create many LeaveRequests.
    */
   data: Prisma.LeaveRequestCreateManyInput | Prisma.LeaveRequestCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
@@ -1675,7 +1672,6 @@ export type LeaveRequestCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Ex
    * The data used to create many LeaveRequests.
    */
   data: Prisma.LeaveRequestCreateManyInput | Prisma.LeaveRequestCreateManyInput[]
-  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

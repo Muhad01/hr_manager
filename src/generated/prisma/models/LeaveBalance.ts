@@ -559,7 +559,6 @@ export type LeaveBalanceCreateOrConnectWithoutEmployeeInput = {
 
 export type LeaveBalanceCreateManyEmployeeInputEnvelope = {
   data: Prisma.LeaveBalanceCreateManyEmployeeInput | Prisma.LeaveBalanceCreateManyEmployeeInput[]
-  skipDuplicates?: boolean
 }
 
 export type LeaveBalanceUpsertWithWhereUniqueWithoutEmployeeInput = {
@@ -619,7 +618,6 @@ export type LeaveBalanceCreateOrConnectWithoutLeaveTypeInput = {
 
 export type LeaveBalanceCreateManyLeaveTypeInputEnvelope = {
   data: Prisma.LeaveBalanceCreateManyLeaveTypeInput | Prisma.LeaveBalanceCreateManyLeaveTypeInput[]
-  skipDuplicates?: boolean
 }
 
 export type LeaveBalanceUpsertWithWhereUniqueWithoutLeaveTypeInput = {
@@ -1466,7 +1464,6 @@ export type LeaveBalanceCreateManyArgs<ExtArgs extends runtime.Types.Extensions.
    * The data used to create many LeaveBalances.
    */
   data: Prisma.LeaveBalanceCreateManyInput | Prisma.LeaveBalanceCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
@@ -1485,7 +1482,6 @@ export type LeaveBalanceCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Ex
    * The data used to create many LeaveBalances.
    */
   data: Prisma.LeaveBalanceCreateManyInput | Prisma.LeaveBalanceCreateManyInput[]
-  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

@@ -7,14 +7,23 @@ export async function initializeLeaveBalancesForEmployee(
 ): Promise<void> {
   const leaveTypes = await prisma.leaveType.findMany();
 
-  await prisma.leaveBalance.createMany({
-    data: leaveTypes.map((lt) => ({
-      employeeId,
-      leaveTypeId: lt.id,
-      year,
-      totalDays: lt.defaultDays,
-      usedDays: 0,
-    })),
-    skipDuplicates: true,
-  });
+  for (const lt of leaveTypes) {
+    await prisma.leaveBalance.upsert({
+      where: {
+        employeeId_leaveTypeId_year: {
+          employeeId,
+          leaveTypeId: lt.id,
+          year,
+        },
+      },
+      update: {},
+      create: {
+        employeeId,
+        leaveTypeId: lt.id,
+        year,
+        totalDays: lt.defaultDays,
+        usedDays: 0,
+      },
+    });
+  }
 }

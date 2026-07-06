@@ -47,3 +47,39 @@ export const LeaveRequestStatus = {
 } as const
 
 export type LeaveRequestStatus = (typeof LeaveRequestStatus)[keyof typeof LeaveRequestStatus]
+
+
+export const JobPostingStatus = {
+  OPEN: 'OPEN',
+  CLOSED: 'CLOSED'
+} as const
+
+export type JobPostingStatus = (typeof JobPostingStatus)[keyof typeof JobPostingStatus]
+
+
+export const CandidateStatus = {
+  NEW: 'NEW',
+  SCREENING: 'SCREENING',
+  SHORTLISTED: 'SHORTLISTED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type CandidateStatus = (typeof CandidateStatus)[keyof typeof CandidateStatus]
+
+
+export const ReviewCycleStatus = {
+  OPEN: 'OPEN',
+  CLOSED: 'CLOSED'
+} as const
+
+export type ReviewCycleStatus = (typeof ReviewCycleStatus)[keyof typeof ReviewCycleStatus]
+
+
+export const PerformanceReviewStatus = {
+  DRAFT: 'DRAFT',
+  SELF_SUBMITTED: 'SELF_SUBMITTED',
+  MANAGER_SUBMITTED: 'MANAGER_SUBMITTED',
+  FINALIZED: 'FINALIZED'
+} as const
+
+export type PerformanceReviewStatus = (typeof PerformanceReviewStatus)[keyof typeof PerformanceReviewStatus]

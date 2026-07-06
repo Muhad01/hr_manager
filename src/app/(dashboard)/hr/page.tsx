@@ -7,37 +7,37 @@ export default async function HRDashboard() {
   const session = await auth();
   if (!session?.user || session.user.role !== "HR_MANAGER") redirect("/login");
 
-  const [employeeCount, activeCount, deptCount, pendingLeaves] = await Promise.all([
-    prisma.employee.count(),
+  const [activeCount, pendingLeaves, openJobs, candidates] = await Promise.all([
     prisma.employee.count({ where: { status: "ACTIVE" } }),
-    prisma.department.count(),
     prisma.leaveRequest.count({ where: { status: "PENDING" } }),
+    prisma.jobPosting.count({ where: { status: "OPEN" } }),
+    prisma.candidate.count(),
   ]);
 
   const stats = [
     {
-      label: "Total Employees",
-      value: String(employeeCount),
-      description: "Across all departments",
-      color: "text-blue-600 dark:text-blue-400",
-    },
-    {
-      label: "Active",
+      label: "Active Employees",
       value: String(activeCount),
       description: "Currently employed",
-      color: "text-emerald-600 dark:text-emerald-400",
-    },
-    {
-      label: "Departments",
-      value: String(deptCount),
-      description: "Organisational units",
-      color: "text-indigo-600 dark:text-indigo-400",
+      color: "text-blue-600 dark:text-blue-400",
     },
     {
       label: "Pending Leaves",
       value: String(pendingLeaves),
       description: "Awaiting approval",
       color: "text-amber-600 dark:text-amber-400",
+    },
+    {
+      label: "Open Roles",
+      value: String(openJobs),
+      description: "Active job postings",
+      color: "text-purple-600 dark:text-purple-400",
+    },
+    {
+      label: "Candidates",
+      value: String(candidates),
+      description: "Resumes screened",
+      color: "text-emerald-600 dark:text-emerald-400",
     },
   ];
 

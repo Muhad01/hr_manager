@@ -1268,7 +1268,6 @@ export type LeaveTypeCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * The data used to create many LeaveTypes.
    */
   data: Prisma.LeaveTypeCreateManyInput | Prisma.LeaveTypeCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
@@ -1287,7 +1286,6 @@ export type LeaveTypeCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exten
    * The data used to create many LeaveTypes.
    */
   data: Prisma.LeaveTypeCreateManyInput | Prisma.LeaveTypeCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**

@@ -1,12 +1,13 @@
 import { PrismaClient } from "../src/generated/prisma/client";
-import { PrismaPg } from "@prisma/adapter-pg";
-import * as bcrypt from "bcryptjs";
+import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
+import { compare, hash } from "bcryptjs";
 import { config as dotenvConfig } from "dotenv";
 
 dotenvConfig({ path: ".env.local" });
 dotenvConfig({ path: ".env" });
 
-const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL! });
+const url = process.env.DATABASE_URL ?? "file:./prisma/dev.db";
+const adapter = new PrismaBetterSqlite3({ url });
 const prisma = new PrismaClient({ adapter });
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -14,7 +15,7 @@ const CURRENT_YEAR = new Date().getFullYear();
 async function main() {
   console.log("🌱 Seeding database…");
 
-  const passwordHash = await bcrypt.hash("password123", 12);
+  const passwordHash = await hash("password123", 12);
 
   // ── 1. Create departments (no manager yet — two-step pattern) ──────────────
   const [engineering, hr] = await Promise.all([
@@ -164,6 +165,41 @@ async function main() {
     }
   }
 
+  // ── 7. Seed job postings (Phase 3) ───────────────────────────────────────────
+  const jobSeeds = [
+    {
+      title: "Senior Software Engineer",
+      description:
+        "Build and maintain our HR platform using Next.js, TypeScript, and PostgreSQL. Collaborate with product and design teams.",
+      requirements:
+        "5+ years experience. TypeScript, React, Node.js, SQL, REST APIs. Experience with Prisma or similar ORM preferred.",
+      departmentId: engineering.id,
+    },
+    {
+      title: "HR Coordinator",
+      description:
+        "Support day-to-day HR operations including onboarding, leave management, and employee records.",
+      requirements:
+        "2+ years HR experience. Strong communication, attention to detail, familiarity with HRIS systems.",
+      departmentId: hr.id,
+    },
+    {
+      title: "Frontend Developer",
+      description:
+        "Create polished, accessible UI components for our internal HR tools using React and Tailwind CSS.",
+      requirements:
+        "3+ years frontend experience. React, TypeScript, Tailwind CSS, responsive design, accessibility best practices.",
+      departmentId: engineering.id,
+    },
+  ];
+
+  for (const job of jobSeeds) {
+    const existing = await prisma.jobPosting.findFirst({ where: { title: job.title } });
+    if (!existing) {
+      await prisma.jobPosting.create({ data: job });
+    }
+  }
+
   console.log("✅ Seed complete!");
   console.log("");
   console.log("Demo accounts (password: password123):");
@@ -173,6 +209,7 @@ async function main() {
   console.log("  employee@hr.dev   → EMPLOYEE");
   console.log("");
   console.log(`Leave balances created for year ${CURRENT_YEAR}.`);
+  console.log("Job postings seeded for AI resume screener.");
 }
 
 main()

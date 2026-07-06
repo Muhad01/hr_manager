@@ -59,7 +59,12 @@ export const ModelName = {
   LeaveBalance: 'LeaveBalance',
   LeaveRequest: 'LeaveRequest',
   Document: 'Document',
-  Notification: 'Notification'
+  Notification: 'Notification',
+  JobPosting: 'JobPosting',
+  Candidate: 'Candidate',
+  Payroll: 'Payroll',
+  ReviewCycle: 'ReviewCycle',
+  PerformanceReview: 'PerformanceReview'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -69,9 +74,6 @@ export type ModelName = (typeof ModelName)[keyof typeof ModelName]
  */
 
 export const TransactionIsolationLevel = runtime.makeStrictEnum({
-  ReadUncommitted: 'ReadUncommitted',
-  ReadCommitted: 'ReadCommitted',
-  RepeatableRead: 'RepeatableRead',
   Serializable: 'Serializable'
 } as const)
 
@@ -109,6 +111,7 @@ export const EmployeeScalarFieldEnum = {
   jobTitle: 'jobTitle',
   departmentId: 'departmentId',
   status: 'status',
+  salaryBase: 'salaryBase',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -202,20 +205,95 @@ export const NotificationScalarFieldEnum = {
 export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
 
 
+export const JobPostingScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  description: 'description',
+  requirements: 'requirements',
+  departmentId: 'departmentId',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type JobPostingScalarFieldEnum = (typeof JobPostingScalarFieldEnum)[keyof typeof JobPostingScalarFieldEnum]
+
+
+export const CandidateScalarFieldEnum = {
+  id: 'id',
+  jobPostingId: 'jobPostingId',
+  name: 'name',
+  email: 'email',
+  resumeUrl: 'resumeUrl',
+  resumeText: 'resumeText',
+  aiMatchScore: 'aiMatchScore',
+  aiSummary: 'aiSummary',
+  aiSkills: 'aiSkills',
+  aiExperienceYears: 'aiExperienceYears',
+  aiEducation: 'aiEducation',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CandidateScalarFieldEnum = (typeof CandidateScalarFieldEnum)[keyof typeof CandidateScalarFieldEnum]
+
+
+export const PayrollScalarFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  monthYear: 'monthYear',
+  baseSalary: 'baseSalary',
+  deductions: 'deductions',
+  bonuses: 'bonuses',
+  netSalary: 'netSalary',
+  unpaidLeaveDays: 'unpaidLeaveDays',
+  absentDays: 'absentDays',
+  payslipUrl: 'payslipUrl',
+  generatedBy: 'generatedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PayrollScalarFieldEnum = (typeof PayrollScalarFieldEnum)[keyof typeof PayrollScalarFieldEnum]
+
+
+export const ReviewCycleScalarFieldEnum = {
+  id: 'id',
+  label: 'label',
+  status: 'status',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  createdAt: 'createdAt'
+} as const
+
+export type ReviewCycleScalarFieldEnum = (typeof ReviewCycleScalarFieldEnum)[keyof typeof ReviewCycleScalarFieldEnum]
+
+
+export const PerformanceReviewScalarFieldEnum = {
+  id: 'id',
+  cycleId: 'cycleId',
+  employeeId: 'employeeId',
+  selfReview: 'selfReview',
+  managerReview: 'managerReview',
+  aiSummaryDraft: 'aiSummaryDraft',
+  finalSummary: 'finalSummary',
+  rating: 'rating',
+  status: 'status',
+  reviewedBy: 'reviewedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PerformanceReviewScalarFieldEnum = (typeof PerformanceReviewScalarFieldEnum)[keyof typeof PerformanceReviewScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
-
-
-export const QueryMode = {
-  default: 'default',
-  insensitive: 'insensitive'
-} as const
-
-export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
 export const NullsOrder = {
