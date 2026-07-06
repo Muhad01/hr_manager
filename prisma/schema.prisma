@@ -1,0 +1,185 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Enums ───────────────────────────────────────────────────────────────────
+
+enum Role {
+  ADMIN
+  HR_MANAGER
+  DEPT_MANAGER
+  EMPLOYEE
+}
+
+enum EmployeeStatus {
+  ACTIVE
+  INACTIVE
+  TERMINATED
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  ON_LEAVE
+  HALF_DAY
+  HOLIDAY
+}
+
+enum LeaveRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+// ─── Phase 1 Models ──────────────────────────────────────────────────────────
+
+// Only employees.user_id → users exists as a FK to avoid circular FK deadlock
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  passwordHash  String         @map("password_hash")
+  role          Role           @default(EMPLOYEE)
+  employee      Employee?
+  notifications Notification[]
+  createdAt     DateTime       @default(now()) @map("created_at")
+  updatedAt     DateTime       @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+// manager_id is nullable to allow two-step insert: create dept → assign manager
+model Department {
+  id        String     @id @default(cuid())
+  name      String     @unique
+  managerId String?    @unique @map("manager_id")
+  manager   Employee?  @relation("DeptManager", fields: [managerId], references: [id])
+  employees Employee[] @relation("DeptEmployees")
+  createdAt DateTime   @default(now()) @map("created_at")
+  updatedAt DateTime   @updatedAt @map("updated_at")
+
+  @@map("departments")
+}
+
+model Employee {
+  id            String         @id @default(cuid())
+  userId        String         @unique @map("user_id")
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  firstName     String         @map("first_name")
+  lastName      String         @map("last_name")
+  jobTitle      String?        @map("job_title")
+  departmentId  String?        @map("department_id")
+  department    Department?    @relation("DeptEmployees", fields: [departmentId], references: [id])
+  managedDept   Department?    @relation("DeptManager")
+  status        EmployeeStatus @default(ACTIVE)
+  // Phase 2 relations
+  attendance    Attendance[]
+  leaveBalances LeaveBalance[]
+  leaveRequests LeaveRequest[]
+  documents     Document[]
+  createdAt     DateTime       @default(now()) @map("created_at")
+  updatedAt     DateTime       @updatedAt @map("updated_at")
+
+  @@map("employees")
+}
+
+// ─── Phase 2 Models ──────────────────────────────────────────────────────────
+
+// (employee_id, date) unique constraint prevents duplicate clock-ins at the DB level
+model Attendance {
+  id         String           @id @default(cuid())
+  employeeId String           @map("employee_id")
+  employee   Employee         @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  date       DateTime         @db.Date
+  clockIn    DateTime?        @map("clock_in")
+  clockOut   DateTime?        @map("clock_out")
+  status     AttendanceStatus @default(PRESENT)
+  notes      String?
+  createdAt  DateTime         @default(now()) @map("created_at")
+  updatedAt  DateTime         @updatedAt @map("updated_at")
+
+  @@unique([employeeId, date])
+  @@map("attendance")
+}
+
+model LeaveType {
+  id            String         @id @default(cuid())
+  name          String         @unique
+  defaultDays   Int            @map("default_days")
+  description   String?
+  leaveBalances LeaveBalance[]
+  leaveRequests LeaveRequest[]
+  createdAt     DateTime       @default(now()) @map("created_at")
+
+  @@map("leave_types")
+}
+
+// (employee_id, leave_type_id, year) unique constraint — includes year so balances reset annually
+model LeaveBalance {
+  id          String    @id @default(cuid())
+  employeeId  String    @map("employee_id")
+  employee    Employee  @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  leaveTypeId String    @map("leave_type_id")
+  leaveType   LeaveType @relation(fields: [leaveTypeId], references: [id])
+  year        Int
+  totalDays   Int       @map("total_days")
+  usedDays    Int       @default(0) @map("used_days")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  @@unique([employeeId, leaveTypeId, year])
+  @@map("leave_balances")
+}
+
+model LeaveRequest {
+  id          String             @id @default(cuid())
+  employeeId  String             @map("employee_id")
+  employee    Employee           @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  leaveTypeId String             @map("leave_type_id")
+  leaveType   LeaveType          @relation(fields: [leaveTypeId], references: [id])
+  startDate   DateTime           @map("start_date") @db.Date
+  endDate     DateTime           @map("end_date") @db.Date
+  days        Int
+  reason      String?
+  status      LeaveRequestStatus @default(PENDING)
+  reviewedBy  String?            @map("reviewed_by")
+  reviewNote  String?            @map("review_note")
+  reviewedAt  DateTime?          @map("reviewed_at")
+  createdAt   DateTime           @default(now()) @map("created_at")
+  updatedAt   DateTime           @updatedAt @map("updated_at")
+
+  @@map("leave_requests")
+}
+
+// file_url stored in Postgres; actual bytes live in Cloudinary/S3 — never store file bytes in DB
+model Document {
+  id         String   @id @default(cuid())
+  employeeId String   @map("employee_id")
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  name       String
+  fileUrl    String   @map("file_url")
+  fileType   String?  @map("file_type")
+  fileSize   Int?     @map("file_size")
+  uploadedBy String   @map("uploaded_by")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@map("documents")
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String
+  isRead    Boolean  @default(false) @map("is_read")
+  link      String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("notifications")
+}
