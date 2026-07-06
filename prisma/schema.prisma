@@ -49,6 +49,18 @@ enum CandidateStatus {
   REJECTED
 }
 
+enum ReviewCycleStatus {
+  OPEN
+  CLOSED
+}
+
+enum PerformanceReviewStatus {
+  DRAFT
+  SELF_SUBMITTED
+  MANAGER_SUBMITTED
+  FINALIZED
+}
+
 // ─── Phase 1 Models ──────────────────────────────────────────────────────────
 
 // Only employees.user_id → users exists as a FK to avoid circular FK deadlock
@@ -90,11 +102,14 @@ model Employee {
   department    Department?    @relation("DeptEmployees", fields: [departmentId], references: [id])
   managedDept   Department?    @relation("DeptManager")
   status        EmployeeStatus @default(ACTIVE)
+  salaryBase    Float?         @map("salary_base")
   // Phase 2 relations
   attendance    Attendance[]
   leaveBalances LeaveBalance[]
   leaveRequests LeaveRequest[]
   documents     Document[]
+  payrolls      Payroll[]
+  performanceReviews PerformanceReview[]
   createdAt     DateTime       @default(now()) @map("created_at")
   updatedAt     DateTime       @updatedAt @map("updated_at")
 
@@ -232,4 +247,60 @@ model Candidate {
   updatedAt         DateTime        @updatedAt @map("updated_at")
 
   @@map("candidates")
+}
+
+// ─── Phase 4 Models (Payroll & Performance Reviews) ──────────────────────────
+
+// (employee_id, month_year) unique — re-running generation updates, never duplicates
+model Payroll {
+  id              String   @id @default(cuid())
+  employeeId      String   @map("employee_id")
+  employee        Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  monthYear       String   @map("month_year")
+  baseSalary      Float    @map("base_salary")
+  deductions      Float    @default(0)
+  bonuses         Float    @default(0)
+  netSalary       Float    @map("net_salary")
+  unpaidLeaveDays Int      @default(0) @map("unpaid_leave_days")
+  absentDays      Int      @default(0) @map("absent_days")
+  payslipUrl      String?  @map("payslip_url")
+  generatedBy     String?  @map("generated_by")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  @@unique([employeeId, monthYear])
+  @@map("payroll")
+}
+
+model ReviewCycle {
+  id        String                @id @default(cuid())
+  label     String                @unique
+  status    ReviewCycleStatus     @default(OPEN)
+  startDate DateTime              @map("start_date")
+  endDate   DateTime              @map("end_date")
+  reviews   PerformanceReview[]
+  createdAt DateTime              @default(now()) @map("created_at")
+  updatedAt DateTime              @updatedAt @map("updated_at")
+
+  @@map("review_cycles")
+}
+
+model PerformanceReview {
+  id             String                  @id @default(cuid())
+  cycleId        String                  @map("cycle_id")
+  cycle          ReviewCycle             @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+  employeeId     String                  @map("employee_id")
+  employee       Employee                @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  selfReview     String?                 @map("self_review")
+  managerReview  String?                 @map("manager_review")
+  aiSummaryDraft String?                 @map("ai_summary_draft")
+  finalSummary   String?                 @map("final_summary")
+  rating         Int?
+  status         PerformanceReviewStatus @default(DRAFT)
+  reviewedBy     String?                 @map("reviewed_by")
+  createdAt      DateTime                @default(now()) @map("created_at")
+  updatedAt      DateTime                @updatedAt @map("updated_at")
+
+  @@unique([cycleId, employeeId])
+  @@map("performance_reviews")
 }

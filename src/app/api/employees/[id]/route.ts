@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { prisma } from "@/lib/db";
 import { requireRole } from "@/lib/rbac";
+import { stripEmployeeSalary } from "@/lib/serialize";
 
 // GET /api/employees/[id]
 export async function GET(
@@ -38,7 +39,7 @@ export async function GET(
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
 
-  return NextResponse.json(employee);
+  return NextResponse.json(stripEmployeeSalary(session.user.role, employee));
 }
 
 // PATCH /api/employees/[id] — update (no hard delete; use status for soft-delete)
@@ -52,7 +53,7 @@ export async function PATCH(
   const { id } = await params;
   const body = await req.json();
 
-  const { firstName, lastName, jobTitle, departmentId, status } = body;
+  const { firstName, lastName, jobTitle, departmentId, status, salaryBase } = body;
 
   const employee = await prisma.employee.update({
     where: { id },
@@ -62,6 +63,7 @@ export async function PATCH(
       ...(jobTitle !== undefined && { jobTitle }),
       ...(departmentId !== undefined && { departmentId }),
       ...(status !== undefined && { status }),
+      ...(salaryBase !== undefined && { salaryBase: Number(salaryBase) }),
     },
     include: {
       user: { select: { id: true, email: true, role: true } },

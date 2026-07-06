@@ -57,51 +57,62 @@ async function main() {
   });
 
   // ── 3. Create employee records ─────────────────────────────────────────────
+  const salaryByRole = {
+    admin: 120000,
+    hr: 95000,
+    manager: 110000,
+    employee: 85000,
+  };
+
   const adminEmployee = await prisma.employee.upsert({
     where: { userId: adminUser.id },
-    update: {},
+    update: { salaryBase: salaryByRole.admin },
     create: {
       userId: adminUser.id,
       firstName: "Alex",
       lastName: "Admin",
       jobTitle: "System Administrator",
       departmentId: engineering.id,
+      salaryBase: salaryByRole.admin,
     },
   });
 
   const hrEmployee = await prisma.employee.upsert({
     where: { userId: hrUser.id },
-    update: {},
+    update: { salaryBase: salaryByRole.hr },
     create: {
       userId: hrUser.id,
       firstName: "Harper",
       lastName: "Reid",
       jobTitle: "HR Manager",
       departmentId: hr.id,
+      salaryBase: salaryByRole.hr,
     },
   });
 
   const managerEmployee = await prisma.employee.upsert({
     where: { userId: managerUser.id },
-    update: {},
+    update: { salaryBase: salaryByRole.manager },
     create: {
       userId: managerUser.id,
       firstName: "Morgan",
       lastName: "Chen",
       jobTitle: "Engineering Manager",
       departmentId: engineering.id,
+      salaryBase: salaryByRole.manager,
     },
   });
 
   const regularEmployee = await prisma.employee.upsert({
     where: { userId: employeeUser.id },
-    update: {},
+    update: { salaryBase: salaryByRole.employee },
     create: {
       userId: employeeUser.id,
       firstName: "Jordan",
       lastName: "Blake",
       jobTitle: "Software Engineer",
       departmentId: engineering.id,
+      salaryBase: salaryByRole.employee,
     },
   });
 
@@ -200,6 +211,71 @@ async function main() {
     }
   }
 
+  // ── 8. Seed approved unpaid leave for payroll demo (Phase 4) ───────────────
+  const unpaidLeaveType = leaveTypes.find((lt) => lt.name === "Unpaid Leave");
+  if (unpaidLeaveType) {
+    const now = new Date();
+    const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+    const leaveStart = new Date(monthStart);
+    leaveStart.setUTCDate(leaveStart.getUTCDate() + 2);
+    const leaveEnd = new Date(leaveStart);
+    leaveEnd.setUTCDate(leaveEnd.getUTCDate() + 1);
+
+    const existingUnpaid = await prisma.leaveRequest.findFirst({
+      where: {
+        employeeId: regularEmployee.id,
+        leaveTypeId: unpaidLeaveType.id,
+        status: "APPROVED",
+      },
+    });
+
+    if (!existingUnpaid) {
+      await prisma.leaveRequest.create({
+        data: {
+          employeeId: regularEmployee.id,
+          leaveTypeId: unpaidLeaveType.id,
+          startDate: leaveStart,
+          endDate: leaveEnd,
+          days: 2,
+          reason: "Personal — unpaid leave demo for payroll deductions",
+          status: "APPROVED",
+          reviewedBy: hrUser.id,
+          reviewedAt: new Date(),
+        },
+      });
+    }
+  }
+
+  // ── 9. Seed review cycle (Phase 4) ───────────────────────────────────────────
+  const cycleLabel = `${CURRENT_YEAR}-H1`;
+  const reviewCycle = await prisma.reviewCycle.upsert({
+    where: { label: cycleLabel },
+    update: {},
+    create: {
+      label: cycleLabel,
+      status: "OPEN",
+      startDate: new Date(`${CURRENT_YEAR}-01-01T00:00:00.000Z`),
+      endDate: new Date(`${CURRENT_YEAR}-06-30T00:00:00.000Z`),
+    },
+  });
+
+  for (const emp of allEmployees) {
+    await prisma.performanceReview.upsert({
+      where: {
+        cycleId_employeeId: {
+          cycleId: reviewCycle.id,
+          employeeId: emp.id,
+        },
+      },
+      update: {},
+      create: {
+        cycleId: reviewCycle.id,
+        employeeId: emp.id,
+        status: "DRAFT",
+      },
+    });
+  }
+
   console.log("✅ Seed complete!");
   console.log("");
   console.log("Demo accounts (password: password123):");
@@ -210,6 +286,7 @@ async function main() {
   console.log("");
   console.log(`Leave balances created for year ${CURRENT_YEAR}.`);
   console.log("Job postings seeded for AI resume screener.");
+  console.log("Salary bases, unpaid leave demo, and review cycle seeded for Phase 4.");
 }
 
 main()

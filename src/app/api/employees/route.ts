@@ -3,6 +3,7 @@ import type { NextRequest } from "next/server";
 import { prisma } from "@/lib/db";
 import { requireRole, scopeQueryToUser } from "@/lib/rbac";
 import { initializeLeaveBalancesForEmployee } from "@/lib/leave-balances";
+import { stripEmployeeSalary } from "@/lib/serialize";
 
 // GET /api/employees — list employees, scoped by role
 export async function GET() {
@@ -25,7 +26,9 @@ export async function GET() {
     orderBy: { createdAt: "asc" },
   });
 
-  return NextResponse.json(employees);
+  return NextResponse.json(
+    employees.map((e) => stripEmployeeSalary(session.user.role, e))
+  );
 }
 
 // POST /api/employees — create employee (Admin + HR only)

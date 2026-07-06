@@ -62,12 +62,26 @@ const SparklesIcon = () => (
   </svg>
 );
 
+const DollarIcon = () => (
+  <svg className={iconClass} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+  </svg>
+);
+
+const StarIcon = () => (
+  <svg className={iconClass} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z" />
+  </svg>
+);
+
 const navByRole: Record<Role, NavItem[]> = {
   ADMIN: [
     { label: "Dashboard", href: "/admin", icon: <ChartIcon /> },
     { label: "Employees", href: "/admin/employees", icon: <UsersIcon /> },
     { label: "Departments", href: "/admin/departments", icon: <BuildingIcon /> },
     { label: "HR Managers", href: "/admin/hr-managers", icon: <ClipboardIcon /> },
+    { label: "Payroll", href: "/hr/payroll", icon: <DollarIcon /> },
+    { label: "Reviews", href: "/hr/reviews", icon: <StarIcon /> },
   ],
   HR_MANAGER: [
     { label: "Dashboard", href: "/hr", icon: <ChartIcon /> },
@@ -76,12 +90,15 @@ const navByRole: Record<Role, NavItem[]> = {
     { label: "Attendance", href: "/hr/attendance", icon: <CalendarIcon /> },
     { label: "Leave Requests", href: "/hr/leave", icon: <ClipboardIcon /> },
     { label: "Documents", href: "/hr/documents", icon: <DocumentIcon /> },
+    { label: "Payroll", href: "/hr/payroll", icon: <DollarIcon /> },
+    { label: "Reviews", href: "/hr/reviews", icon: <StarIcon /> },
   ],
   DEPT_MANAGER: [
     { label: "Dashboard", href: "/manager", icon: <ChartIcon /> },
     { label: "My Team", href: "/manager/team", icon: <UsersIcon /> },
     { label: "Attendance", href: "/manager/attendance", icon: <CalendarIcon /> },
     { label: "Leave Approvals", href: "/manager/leave", icon: <ClipboardIcon /> },
+    { label: "Team Reviews", href: "/manager/reviews", icon: <StarIcon /> },
   ],
   EMPLOYEE: [
     { label: "Dashboard", href: "/employee", icon: <ChartIcon /> },
@@ -89,6 +106,8 @@ const navByRole: Record<Role, NavItem[]> = {
     { label: "Attendance", href: "/employee/attendance", icon: <CalendarIcon /> },
     { label: "Leave Requests", href: "/employee/leave", icon: <ClipboardIcon /> },
     { label: "Documents", href: "/employee/documents", icon: <DocumentIcon /> },
+    { label: "Payslips", href: "/employee/payslips", icon: <DollarIcon /> },
+    { label: "Reviews", href: "/employee/reviews", icon: <StarIcon /> },
   ],
 };
 

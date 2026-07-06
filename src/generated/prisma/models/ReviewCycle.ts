@@ -31,6 +31,7 @@ export type ReviewCycleMinAggregateOutputType = {
   startDate: Date | null
   endDate: Date | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type ReviewCycleMaxAggregateOutputType = {
@@ -40,6 +41,7 @@ export type ReviewCycleMaxAggregateOutputType = {
   startDate: Date | null
   endDate: Date | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type ReviewCycleCountAggregateOutputType = {
@@ -49,6 +51,7 @@ export type ReviewCycleCountAggregateOutputType = {
   startDate: number
   endDate: number
   createdAt: number
+  updatedAt: number
   _all: number
 }
 
@@ -60,6 +63,7 @@ export type ReviewCycleMinAggregateInputType = {
   startDate?: true
   endDate?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type ReviewCycleMaxAggregateInputType = {
@@ -69,6 +73,7 @@ export type ReviewCycleMaxAggregateInputType = {
   startDate?: true
   endDate?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type ReviewCycleCountAggregateInputType = {
@@ -78,6 +83,7 @@ export type ReviewCycleCountAggregateInputType = {
   startDate?: true
   endDate?: true
   createdAt?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -157,9 +163,10 @@ export type ReviewCycleGroupByOutputType = {
   id: string
   label: string
   status: $Enums.ReviewCycleStatus
-  startDate: Date | null
-  endDate: Date | null
+  startDate: Date
+  endDate: Date
   createdAt: Date
+  updatedAt: Date
   _count: ReviewCycleCountAggregateOutputType | null
   _min: ReviewCycleMinAggregateOutputType | null
   _max: ReviewCycleMaxAggregateOutputType | null
@@ -187,9 +194,10 @@ export type ReviewCycleWhereInput = {
   id?: Prisma.StringFilter<"ReviewCycle"> | string
   label?: Prisma.StringFilter<"ReviewCycle"> | string
   status?: Prisma.EnumReviewCycleStatusFilter<"ReviewCycle"> | $Enums.ReviewCycleStatus
-  startDate?: Prisma.DateTimeNullableFilter<"ReviewCycle"> | Date | string | null
-  endDate?: Prisma.DateTimeNullableFilter<"ReviewCycle"> | Date | string | null
+  startDate?: Prisma.DateTimeFilter<"ReviewCycle"> | Date | string
+  endDate?: Prisma.DateTimeFilter<"ReviewCycle"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"ReviewCycle"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"ReviewCycle"> | Date | string
   reviews?: Prisma.PerformanceReviewListRelationFilter
 }
 
@@ -197,9 +205,10 @@ export type ReviewCycleOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   label?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  startDate?: Prisma.SortOrderInput | Prisma.SortOrder
-  endDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  startDate?: Prisma.SortOrder
+  endDate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   reviews?: Prisma.PerformanceReviewOrderByRelationAggregateInput
 }
 
@@ -210,9 +219,10 @@ export type ReviewCycleWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ReviewCycleWhereInput[]
   NOT?: Prisma.ReviewCycleWhereInput | Prisma.ReviewCycleWhereInput[]
   status?: Prisma.EnumReviewCycleStatusFilter<"ReviewCycle"> | $Enums.ReviewCycleStatus
-  startDate?: Prisma.DateTimeNullableFilter<"ReviewCycle"> | Date | string | null
-  endDate?: Prisma.DateTimeNullableFilter<"ReviewCycle"> | Date | string | null
+  startDate?: Prisma.DateTimeFilter<"ReviewCycle"> | Date | string
+  endDate?: Prisma.DateTimeFilter<"ReviewCycle"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"ReviewCycle"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"ReviewCycle"> | Date | string
   reviews?: Prisma.PerformanceReviewListRelationFilter
 }, "id" | "label">
 
@@ -220,9 +230,10 @@ export type ReviewCycleOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   label?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  startDate?: Prisma.SortOrderInput | Prisma.SortOrder
-  endDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  startDate?: Prisma.SortOrder
+  endDate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.ReviewCycleCountOrderByAggregateInput
   _max?: Prisma.ReviewCycleMaxOrderByAggregateInput
   _min?: Prisma.ReviewCycleMinOrderByAggregateInput
@@ -235,18 +246,20 @@ export type ReviewCycleScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"ReviewCycle"> | string
   label?: Prisma.StringWithAggregatesFilter<"ReviewCycle"> | string
   status?: Prisma.EnumReviewCycleStatusWithAggregatesFilter<"ReviewCycle"> | $Enums.ReviewCycleStatus
-  startDate?: Prisma.DateTimeNullableWithAggregatesFilter<"ReviewCycle"> | Date | string | null
-  endDate?: Prisma.DateTimeNullableWithAggregatesFilter<"ReviewCycle"> | Date | string | null
+  startDate?: Prisma.DateTimeWithAggregatesFilter<"ReviewCycle"> | Date | string
+  endDate?: Prisma.DateTimeWithAggregatesFilter<"ReviewCycle"> | Date | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ReviewCycle"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ReviewCycle"> | Date | string
 }
 
 export type ReviewCycleCreateInput = {
   id?: string
   label: string
   status?: $Enums.ReviewCycleStatus
-  startDate?: Date | string | null
-  endDate?: Date | string | null
+  startDate: Date | string
+  endDate: Date | string
   createdAt?: Date | string
+  updatedAt?: Date | string
   reviews?: Prisma.PerformanceReviewCreateNestedManyWithoutCycleInput
 }
 
@@ -254,9 +267,10 @@ export type ReviewCycleUncheckedCreateInput = {
   id?: string
   label: string
   status?: $Enums.ReviewCycleStatus
-  startDate?: Date | string | null
-  endDate?: Date | string | null
+  startDate: Date | string
+  endDate: Date | string
   createdAt?: Date | string
+  updatedAt?: Date | string
   reviews?: Prisma.PerformanceReviewUncheckedCreateNestedManyWithoutCycleInput
 }
 
@@ -264,9 +278,10 @@ export type ReviewCycleUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumReviewCycleStatusFieldUpdateOperationsInput | $Enums.ReviewCycleStatus
-  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reviews?: Prisma.PerformanceReviewUpdateManyWithoutCycleNestedInput
 }
 
@@ -274,9 +289,10 @@ export type ReviewCycleUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumReviewCycleStatusFieldUpdateOperationsInput | $Enums.ReviewCycleStatus
-  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reviews?: Prisma.PerformanceReviewUncheckedUpdateManyWithoutCycleNestedInput
 }
 
@@ -284,27 +300,30 @@ export type ReviewCycleCreateManyInput = {
   id?: string
   label: string
   status?: $Enums.ReviewCycleStatus
-  startDate?: Date | string | null
-  endDate?: Date | string | null
+  startDate: Date | string
+  endDate: Date | string
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type ReviewCycleUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumReviewCycleStatusFieldUpdateOperationsInput | $Enums.ReviewCycleStatus
-  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ReviewCycleUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumReviewCycleStatusFieldUpdateOperationsInput | $Enums.ReviewCycleStatus
-  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ReviewCycleCountOrderByAggregateInput = {
@@ -314,6 +333,7 @@ export type ReviewCycleCountOrderByAggregateInput = {
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type ReviewCycleMaxOrderByAggregateInput = {
@@ -323,6 +343,7 @@ export type ReviewCycleMaxOrderByAggregateInput = {
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type ReviewCycleMinOrderByAggregateInput = {
@@ -332,6 +353,7 @@ export type ReviewCycleMinOrderByAggregateInput = {
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type ReviewCycleScalarRelationFilter = {
@@ -361,18 +383,20 @@ export type ReviewCycleCreateWithoutReviewsInput = {
   id?: string
   label: string
   status?: $Enums.ReviewCycleStatus
-  startDate?: Date | string | null
-  endDate?: Date | string | null
+  startDate: Date | string
+  endDate: Date | string
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type ReviewCycleUncheckedCreateWithoutReviewsInput = {
   id?: string
   label: string
   status?: $Enums.ReviewCycleStatus
-  startDate?: Date | string | null
-  endDate?: Date | string | null
+  startDate: Date | string
+  endDate: Date | string
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type ReviewCycleCreateOrConnectWithoutReviewsInput = {
@@ -395,18 +419,20 @@ export type ReviewCycleUpdateWithoutReviewsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumReviewCycleStatusFieldUpdateOperationsInput | $Enums.ReviewCycleStatus
-  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ReviewCycleUncheckedUpdateWithoutReviewsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumReviewCycleStatusFieldUpdateOperationsInput | $Enums.ReviewCycleStatus
-  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -447,6 +473,7 @@ export type ReviewCycleSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   startDate?: boolean
   endDate?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   reviews?: boolean | Prisma.ReviewCycle$reviewsArgs<ExtArgs>
   _count?: boolean | Prisma.ReviewCycleCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["reviewCycle"]>
@@ -458,6 +485,7 @@ export type ReviewCycleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   startDate?: boolean
   endDate?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }, ExtArgs["result"]["reviewCycle"]>
 
 export type ReviewCycleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -467,6 +495,7 @@ export type ReviewCycleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   startDate?: boolean
   endDate?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }, ExtArgs["result"]["reviewCycle"]>
 
 export type ReviewCycleSelectScalar = {
@@ -476,9 +505,10 @@ export type ReviewCycleSelectScalar = {
   startDate?: boolean
   endDate?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }
 
-export type ReviewCycleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "label" | "status" | "startDate" | "endDate" | "createdAt", ExtArgs["result"]["reviewCycle"]>
+export type ReviewCycleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "label" | "status" | "startDate" | "endDate" | "createdAt" | "updatedAt", ExtArgs["result"]["reviewCycle"]>
 export type ReviewCycleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   reviews?: boolean | Prisma.ReviewCycle$reviewsArgs<ExtArgs>
   _count?: boolean | Prisma.ReviewCycleCountOutputTypeDefaultArgs<ExtArgs>
@@ -495,9 +525,10 @@ export type $ReviewCyclePayload<ExtArgs extends runtime.Types.Extensions.Interna
     id: string
     label: string
     status: $Enums.ReviewCycleStatus
-    startDate: Date | null
-    endDate: Date | null
+    startDate: Date
+    endDate: Date
     createdAt: Date
+    updatedAt: Date
   }, ExtArgs["result"]["reviewCycle"]>
   composites: {}
 }
@@ -928,6 +959,7 @@ export interface ReviewCycleFieldRefs {
   readonly startDate: Prisma.FieldRef<"ReviewCycle", 'DateTime'>
   readonly endDate: Prisma.FieldRef<"ReviewCycle", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"ReviewCycle", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"ReviewCycle", 'DateTime'>
 }
     
 

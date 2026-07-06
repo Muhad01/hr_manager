@@ -76,11 +76,11 @@ export function DashboardShell({
           </svg>
         </div>
         <h2 className="text-lg font-semibold text-slate-700 dark:text-slate-200 mb-2">
-          AI Resume Screener Ready
+          Phase 4 Complete
         </h2>
         <p className="text-slate-400 max-w-md mx-auto text-sm leading-relaxed">
-          Upload resumes on the Recruitment page for instant AI match scores.
-          Payroll and performance reviews come in Phase 4.
+          Payroll generation with payslip PDFs and performance review cycles are now available
+          from the sidebar.
         </p>
       </div>
     </div>
