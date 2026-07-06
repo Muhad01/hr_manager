@@ -3,7 +3,7 @@ import type { NextRequest } from "next/server";
 import { prisma } from "@/lib/db";
 import { requireRole } from "@/lib/rbac";
 import { businessDays } from "@/lib/leave-utils";
-import { createNotification } from "@/lib/notifications";
+import { notifyLeaveApproved } from "@/lib/notification-events";
 
 // PATCH /api/leave-requests/[id]/approve
 // Admin/HR can approve any; Dept Manager can only approve their own team's requests
@@ -100,12 +100,7 @@ export async function PATCH(
   });
 
   // 4. Notify the employee
-  await createNotification({
-    userId: leaveRequest.employee.userId,
-    title: "Leave Request Approved",
-    message: `Your ${leaveRequest.days}-day leave request has been approved.`,
-    link: "/employee/leave",
-  });
+  await notifyLeaveApproved(leaveRequest.employee.userId, leaveRequest.days);
 
   return NextResponse.json({ success: true });
 }

@@ -32,6 +32,16 @@ export default auth((req) => {
     return NextResponse.next();
   }
 
+  // Public routes — no auth required
+  if (
+    pathname.startsWith("/careers") ||
+    pathname.startsWith("/api/public") ||
+    pathname === "/unauthorized" ||
+    pathname === "/forbidden"
+  ) {
+    return NextResponse.next();
+  }
+
   // Redirect logged-in users away from login page
   if (pathname === "/login") {
     if (isLoggedIn) {
@@ -42,7 +52,7 @@ export default auth((req) => {
     return NextResponse.next();
   }
 
-  // Unauthenticated users go to login
+  // Unauthenticated users go to login (except public routes handled above)
   if (!isLoggedIn) {
     const loginUrl = new URL("/login", req.url);
     loginUrl.searchParams.set("callbackUrl", pathname);

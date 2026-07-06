@@ -4,6 +4,8 @@ import { prisma } from "@/lib/db";
 import { requireRole } from "@/lib/rbac";
 import { generatePayrollForEmployee } from "@/lib/payroll/generatePayrollForEmployee";
 import { serializePayrollForRole } from "@/lib/serialize";
+import { logAudit } from "@/lib/audit";
+import { notifyPayslipReady } from "@/lib/notification-events";
 
 // POST /api/payroll/generate — Admin/HR only
 export async function POST(req: NextRequest) {
@@ -53,6 +55,22 @@ export async function POST(req: NextRequest) {
         generatedBy: session.user.id,
       });
       results.push(serializePayrollForRole(session.user.role, payroll));
+
+      const emp = await prisma.employee.findUnique({
+        where: { id: employeeId },
+        select: { userId: true },
+      });
+      if (emp) {
+        void notifyPayslipReady(emp.userId, monthYear);
+      }
+
+      void logAudit({
+        userId: session.user.id,
+        action: "PAYROLL_GENERATED",
+        entity: "payroll",
+        entityId: payroll.id,
+        metadata: { employeeId, monthYear },
+      });
     } catch (err) {
       errors.push({
         employeeId,

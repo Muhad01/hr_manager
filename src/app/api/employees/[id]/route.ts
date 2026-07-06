@@ -3,6 +3,7 @@ import type { NextRequest } from "next/server";
 import { prisma } from "@/lib/db";
 import { requireRole } from "@/lib/rbac";
 import { stripEmployeeSalary } from "@/lib/serialize";
+import { logAudit } from "@/lib/audit";
 
 // GET /api/employees/[id]
 export async function GET(
@@ -47,7 +48,7 @@ export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const { error } = await requireRole(["ADMIN", "HR_MANAGER"]);
+  const { error, session } = await requireRole(["ADMIN", "HR_MANAGER"]);
   if (error) return error;
 
   const { id } = await params;
@@ -71,5 +72,13 @@ export async function PATCH(
     },
   });
 
-  return NextResponse.json(employee);
+  void logAudit({
+    userId: session.user.id,
+    action: "EMPLOYEE_UPDATED",
+    entity: "employee",
+    entityId: id,
+    metadata: { fields: Object.keys(body) },
+  });
+
+  return NextResponse.json(stripEmployeeSalary(session.user.role, employee));
 }

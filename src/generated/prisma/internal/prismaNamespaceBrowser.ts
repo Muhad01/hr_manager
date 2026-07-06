@@ -62,6 +62,8 @@ export const ModelName = {
   Notification: 'Notification',
   JobPosting: 'JobPosting',
   Candidate: 'Candidate',
+  Announcement: 'Announcement',
+  AuditLog: 'AuditLog',
   Payroll: 'Payroll',
   ReviewCycle: 'ReviewCycle',
   PerformanceReview: 'PerformanceReview'
@@ -232,11 +234,38 @@ export const CandidateScalarFieldEnum = {
   aiExperienceYears: 'aiExperienceYears',
   aiEducation: 'aiEducation',
   status: 'status',
+  interviewAt: 'interviewAt',
+  notes: 'notes',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type CandidateScalarFieldEnum = (typeof CandidateScalarFieldEnum)[keyof typeof CandidateScalarFieldEnum]
+
+
+export const AnnouncementScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  message: 'message',
+  createdBy: 'createdBy',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type AnnouncementScalarFieldEnum = (typeof AnnouncementScalarFieldEnum)[keyof typeof AnnouncementScalarFieldEnum]
+
+
+export const AuditLogScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  action: 'action',
+  entity: 'entity',
+  entityId: 'entityId',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+} as const
+
+export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
 
 
 export const PayrollScalarFieldEnum = {

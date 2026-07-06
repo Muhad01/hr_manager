@@ -1,6 +1,7 @@
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { Sidebar } from "@/components/layout/sidebar";
+import { AnnouncementBanner } from "@/components/layout/announcement-banner";
 
 export default async function DashboardLayout({
   children,
@@ -24,6 +25,7 @@ export default async function DashboardLayout({
         userEmail={email ?? ""}
       />
       <main className="flex-1 overflow-auto bg-slate-50 dark:bg-slate-950">
+        <AnnouncementBanner />
         {children}
       </main>
     </div>

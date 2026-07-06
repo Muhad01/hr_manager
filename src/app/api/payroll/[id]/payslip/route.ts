@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { prisma } from "@/lib/db";
 import { requireRole } from "@/lib/rbac";
+import { logAudit } from "@/lib/audit";
 
 export const runtime = "nodejs";
 
@@ -39,6 +40,14 @@ export async function GET(
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
   }
+
+  void logAudit({
+    userId: session.user.id,
+    action: "PAYSLIP_VIEWED",
+    entity: "payroll",
+    entityId: payroll.id,
+    metadata: { monthYear: payroll.monthYear },
+  });
 
   const filePath = path.join(process.cwd(), "uploads", "payslips", `${id}.pdf`);
 

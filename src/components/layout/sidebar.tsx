@@ -74,12 +74,19 @@ const StarIcon = () => (
   </svg>
 );
 
+const ChartBarIcon = () => (
+  <svg className={iconClass} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
+  </svg>
+);
+
 const navByRole: Record<Role, NavItem[]> = {
   ADMIN: [
     { label: "Dashboard", href: "/admin", icon: <ChartIcon /> },
     { label: "Employees", href: "/admin/employees", icon: <UsersIcon /> },
     { label: "Departments", href: "/admin/departments", icon: <BuildingIcon /> },
     { label: "HR Managers", href: "/admin/hr-managers", icon: <ClipboardIcon /> },
+    { label: "Reports", href: "/hr/reports", icon: <ChartBarIcon /> },
     { label: "Payroll", href: "/hr/payroll", icon: <DollarIcon /> },
     { label: "Reviews", href: "/hr/reviews", icon: <StarIcon /> },
   ],
@@ -90,6 +97,7 @@ const navByRole: Record<Role, NavItem[]> = {
     { label: "Attendance", href: "/hr/attendance", icon: <CalendarIcon /> },
     { label: "Leave Requests", href: "/hr/leave", icon: <ClipboardIcon /> },
     { label: "Documents", href: "/hr/documents", icon: <DocumentIcon /> },
+    { label: "Reports", href: "/hr/reports", icon: <ChartBarIcon /> },
     { label: "Payroll", href: "/hr/payroll", icon: <DollarIcon /> },
     { label: "Reviews", href: "/hr/reviews", icon: <StarIcon /> },
   ],

@@ -67,6 +67,9 @@ export default function LoginPage() {
           <p className="text-slate-400 text-sm mt-1">
             Sign in to your account
           </p>
+          <a href="/careers" className="inline-block mt-3 text-sm text-indigo-400 hover:text-indigo-300">
+            View open positions →
+          </a>
         </div>
 
         {/* Card */}

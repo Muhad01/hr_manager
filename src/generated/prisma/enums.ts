@@ -58,9 +58,10 @@ export type JobPostingStatus = (typeof JobPostingStatus)[keyof typeof JobPosting
 
 
 export const CandidateStatus = {
-  NEW: 'NEW',
-  SCREENING: 'SCREENING',
-  SHORTLISTED: 'SHORTLISTED',
+  APPLIED: 'APPLIED',
+  INTERVIEW: 'INTERVIEW',
+  OFFER: 'OFFER',
+  HIRED: 'HIRED',
   REJECTED: 'REJECTED'
 } as const
 

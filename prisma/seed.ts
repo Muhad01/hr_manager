@@ -276,6 +276,83 @@ async function main() {
     });
   }
 
+  // ── 10. Seed announcements & sample candidates (Phase 5) ─────────────────────
+  const existingAnnouncement = await prisma.announcement.findFirst({
+    where: { title: "Welcome to HR Manager" },
+  });
+  if (!existingAnnouncement) {
+    await prisma.announcement.create({
+      data: {
+        title: "Welcome to HR Manager",
+        message: "The full HR platform is live — explore payroll, reviews, recruitment, and reports from the sidebar.",
+        createdBy: hrUser.id,
+      },
+    });
+  }
+
+  const seniorEngJob = await prisma.jobPosting.findFirst({
+    where: { title: "Senior Software Engineer" },
+  });
+
+  if (seniorEngJob) {
+    const candidateSeeds = [
+      {
+        name: "Sam Rivera",
+        email: "sam.rivera@example.com",
+        status: "APPLIED" as const,
+        aiMatchScore: 82,
+        aiSummary: "Strong TypeScript and React experience with 6 years in full-stack development.",
+        aiSkills: JSON.stringify(["TypeScript", "React", "Node.js", "PostgreSQL"]),
+        aiExperienceYears: 6,
+        aiEducation: "B.S. Computer Science",
+      },
+      {
+        name: "Taylor Kim",
+        email: "taylor.kim@example.com",
+        status: "INTERVIEW" as const,
+        aiMatchScore: 71,
+        aiSummary: "Solid frontend background with good Tailwind and accessibility knowledge.",
+        aiSkills: JSON.stringify(["React", "Tailwind CSS", "TypeScript"]),
+        aiExperienceYears: 4,
+        aiEducation: "B.A. Information Systems",
+        interviewAt: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000),
+      },
+      {
+        name: "Casey Morgan",
+        email: "casey.morgan@example.com",
+        status: "OFFER" as const,
+        aiMatchScore: 88,
+        aiSummary: "Excellent match — senior engineer with Prisma, Next.js, and HR domain experience.",
+        aiSkills: JSON.stringify(["Next.js", "Prisma", "TypeScript", "PostgreSQL"]),
+        aiExperienceYears: 7,
+        aiEducation: "M.S. Software Engineering",
+      },
+    ];
+
+    for (const c of candidateSeeds) {
+      const exists = await prisma.candidate.findFirst({
+        where: { email: c.email, jobPostingId: seniorEngJob.id },
+      });
+      if (!exists) {
+        await prisma.candidate.create({
+          data: {
+            jobPostingId: seniorEngJob.id,
+            name: c.name,
+            email: c.email,
+            status: c.status,
+            aiMatchScore: c.aiMatchScore,
+            aiSummary: c.aiSummary,
+            aiSkills: c.aiSkills,
+            aiExperienceYears: c.aiExperienceYears,
+            aiEducation: c.aiEducation,
+            interviewAt: c.interviewAt,
+            resumeText: `${c.name} resume — demo seed data for recruitment pipeline.`,
+          },
+        });
+      }
+    }
+  }
+
   console.log("✅ Seed complete!");
   console.log("");
   console.log("Demo accounts (password: password123):");
@@ -287,6 +364,7 @@ async function main() {
   console.log(`Leave balances created for year ${CURRENT_YEAR}.`);
   console.log("Job postings seeded for AI resume screener.");
   console.log("Salary bases, unpaid leave demo, and review cycle seeded for Phase 4.");
+  console.log("Announcements and sample candidates seeded for Phase 5.");
 }
 
 main()

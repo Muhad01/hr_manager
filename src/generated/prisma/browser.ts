@@ -73,6 +73,16 @@ export type JobPosting = Prisma.JobPostingModel
  */
 export type Candidate = Prisma.CandidateModel
 /**
+ * Model Announcement
+ * 
+ */
+export type Announcement = Prisma.AnnouncementModel
+/**
+ * Model AuditLog
+ * 
+ */
+export type AuditLog = Prisma.AuditLogModel
+/**
  * Model Payroll
  * 
  */

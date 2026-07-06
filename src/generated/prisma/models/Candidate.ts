@@ -49,6 +49,8 @@ export type CandidateMinAggregateOutputType = {
   aiExperienceYears: number | null
   aiEducation: string | null
   status: $Enums.CandidateStatus | null
+  interviewAt: Date | null
+  notes: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -66,6 +68,8 @@ export type CandidateMaxAggregateOutputType = {
   aiExperienceYears: number | null
   aiEducation: string | null
   status: $Enums.CandidateStatus | null
+  interviewAt: Date | null
+  notes: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -83,6 +87,8 @@ export type CandidateCountAggregateOutputType = {
   aiExperienceYears: number
   aiEducation: number
   status: number
+  interviewAt: number
+  notes: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -112,6 +118,8 @@ export type CandidateMinAggregateInputType = {
   aiExperienceYears?: true
   aiEducation?: true
   status?: true
+  interviewAt?: true
+  notes?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -129,6 +137,8 @@ export type CandidateMaxAggregateInputType = {
   aiExperienceYears?: true
   aiEducation?: true
   status?: true
+  interviewAt?: true
+  notes?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -146,6 +156,8 @@ export type CandidateCountAggregateInputType = {
   aiExperienceYears?: true
   aiEducation?: true
   status?: true
+  interviewAt?: true
+  notes?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -250,6 +262,8 @@ export type CandidateGroupByOutputType = {
   aiExperienceYears: number | null
   aiEducation: string | null
   status: $Enums.CandidateStatus
+  interviewAt: Date | null
+  notes: string | null
   createdAt: Date
   updatedAt: Date
   _count: CandidateCountAggregateOutputType | null
@@ -290,6 +304,8 @@ export type CandidateWhereInput = {
   aiExperienceYears?: Prisma.FloatNullableFilter<"Candidate"> | number | null
   aiEducation?: Prisma.StringNullableFilter<"Candidate"> | string | null
   status?: Prisma.EnumCandidateStatusFilter<"Candidate"> | $Enums.CandidateStatus
+  interviewAt?: Prisma.DateTimeNullableFilter<"Candidate"> | Date | string | null
+  notes?: Prisma.StringNullableFilter<"Candidate"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Candidate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Candidate"> | Date | string
   jobPosting?: Prisma.XOR<Prisma.JobPostingScalarRelationFilter, Prisma.JobPostingWhereInput>
@@ -308,6 +324,8 @@ export type CandidateOrderByWithRelationInput = {
   aiExperienceYears?: Prisma.SortOrderInput | Prisma.SortOrder
   aiEducation?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  interviewAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   jobPosting?: Prisma.JobPostingOrderByWithRelationInput
@@ -329,6 +347,8 @@ export type CandidateWhereUniqueInput = Prisma.AtLeast<{
   aiExperienceYears?: Prisma.FloatNullableFilter<"Candidate"> | number | null
   aiEducation?: Prisma.StringNullableFilter<"Candidate"> | string | null
   status?: Prisma.EnumCandidateStatusFilter<"Candidate"> | $Enums.CandidateStatus
+  interviewAt?: Prisma.DateTimeNullableFilter<"Candidate"> | Date | string | null
+  notes?: Prisma.StringNullableFilter<"Candidate"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Candidate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Candidate"> | Date | string
   jobPosting?: Prisma.XOR<Prisma.JobPostingScalarRelationFilter, Prisma.JobPostingWhereInput>
@@ -347,6 +367,8 @@ export type CandidateOrderByWithAggregationInput = {
   aiExperienceYears?: Prisma.SortOrderInput | Prisma.SortOrder
   aiEducation?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  interviewAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.CandidateCountOrderByAggregateInput
@@ -372,6 +394,8 @@ export type CandidateScalarWhereWithAggregatesInput = {
   aiExperienceYears?: Prisma.FloatNullableWithAggregatesFilter<"Candidate"> | number | null
   aiEducation?: Prisma.StringNullableWithAggregatesFilter<"Candidate"> | string | null
   status?: Prisma.EnumCandidateStatusWithAggregatesFilter<"Candidate"> | $Enums.CandidateStatus
+  interviewAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Candidate"> | Date | string | null
+  notes?: Prisma.StringNullableWithAggregatesFilter<"Candidate"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Candidate"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Candidate"> | Date | string
 }
@@ -388,6 +412,8 @@ export type CandidateCreateInput = {
   aiExperienceYears?: number | null
   aiEducation?: string | null
   status?: $Enums.CandidateStatus
+  interviewAt?: Date | string | null
+  notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   jobPosting: Prisma.JobPostingCreateNestedOneWithoutCandidatesInput
@@ -406,6 +432,8 @@ export type CandidateUncheckedCreateInput = {
   aiExperienceYears?: number | null
   aiEducation?: string | null
   status?: $Enums.CandidateStatus
+  interviewAt?: Date | string | null
+  notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -422,6 +450,8 @@ export type CandidateUpdateInput = {
   aiExperienceYears?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   aiEducation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCandidateStatusFieldUpdateOperationsInput | $Enums.CandidateStatus
+  interviewAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobPosting?: Prisma.JobPostingUpdateOneRequiredWithoutCandidatesNestedInput
@@ -440,6 +470,8 @@ export type CandidateUncheckedUpdateInput = {
   aiExperienceYears?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   aiEducation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCandidateStatusFieldUpdateOperationsInput | $Enums.CandidateStatus
+  interviewAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -457,6 +489,8 @@ export type CandidateCreateManyInput = {
   aiExperienceYears?: number | null
   aiEducation?: string | null
   status?: $Enums.CandidateStatus
+  interviewAt?: Date | string | null
+  notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -473,6 +507,8 @@ export type CandidateUpdateManyMutationInput = {
   aiExperienceYears?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   aiEducation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCandidateStatusFieldUpdateOperationsInput | $Enums.CandidateStatus
+  interviewAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -490,6 +526,8 @@ export type CandidateUncheckedUpdateManyInput = {
   aiExperienceYears?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   aiEducation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCandidateStatusFieldUpdateOperationsInput | $Enums.CandidateStatus
+  interviewAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -517,6 +555,8 @@ export type CandidateCountOrderByAggregateInput = {
   aiExperienceYears?: Prisma.SortOrder
   aiEducation?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  interviewAt?: Prisma.SortOrder
+  notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -539,6 +579,8 @@ export type CandidateMaxOrderByAggregateInput = {
   aiExperienceYears?: Prisma.SortOrder
   aiEducation?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  interviewAt?: Prisma.SortOrder
+  notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -556,6 +598,8 @@ export type CandidateMinOrderByAggregateInput = {
   aiExperienceYears?: Prisma.SortOrder
   aiEducation?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  interviewAt?: Prisma.SortOrder
+  notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -623,6 +667,8 @@ export type CandidateCreateWithoutJobPostingInput = {
   aiExperienceYears?: number | null
   aiEducation?: string | null
   status?: $Enums.CandidateStatus
+  interviewAt?: Date | string | null
+  notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -639,6 +685,8 @@ export type CandidateUncheckedCreateWithoutJobPostingInput = {
   aiExperienceYears?: number | null
   aiEducation?: string | null
   status?: $Enums.CandidateStatus
+  interviewAt?: Date | string | null
+  notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -684,6 +732,8 @@ export type CandidateScalarWhereInput = {
   aiExperienceYears?: Prisma.FloatNullableFilter<"Candidate"> | number | null
   aiEducation?: Prisma.StringNullableFilter<"Candidate"> | string | null
   status?: Prisma.EnumCandidateStatusFilter<"Candidate"> | $Enums.CandidateStatus
+  interviewAt?: Prisma.DateTimeNullableFilter<"Candidate"> | Date | string | null
+  notes?: Prisma.StringNullableFilter<"Candidate"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Candidate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Candidate"> | Date | string
 }
@@ -700,6 +750,8 @@ export type CandidateCreateManyJobPostingInput = {
   aiExperienceYears?: number | null
   aiEducation?: string | null
   status?: $Enums.CandidateStatus
+  interviewAt?: Date | string | null
+  notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -716,6 +768,8 @@ export type CandidateUpdateWithoutJobPostingInput = {
   aiExperienceYears?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   aiEducation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCandidateStatusFieldUpdateOperationsInput | $Enums.CandidateStatus
+  interviewAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -732,6 +786,8 @@ export type CandidateUncheckedUpdateWithoutJobPostingInput = {
   aiExperienceYears?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   aiEducation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCandidateStatusFieldUpdateOperationsInput | $Enums.CandidateStatus
+  interviewAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -748,6 +804,8 @@ export type CandidateUncheckedUpdateManyWithoutJobPostingInput = {
   aiExperienceYears?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   aiEducation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCandidateStatusFieldUpdateOperationsInput | $Enums.CandidateStatus
+  interviewAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -767,6 +825,8 @@ export type CandidateSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   aiExperienceYears?: boolean
   aiEducation?: boolean
   status?: boolean
+  interviewAt?: boolean
+  notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   jobPosting?: boolean | Prisma.JobPostingDefaultArgs<ExtArgs>
@@ -785,6 +845,8 @@ export type CandidateSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   aiExperienceYears?: boolean
   aiEducation?: boolean
   status?: boolean
+  interviewAt?: boolean
+  notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   jobPosting?: boolean | Prisma.JobPostingDefaultArgs<ExtArgs>
@@ -803,6 +865,8 @@ export type CandidateSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   aiExperienceYears?: boolean
   aiEducation?: boolean
   status?: boolean
+  interviewAt?: boolean
+  notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   jobPosting?: boolean | Prisma.JobPostingDefaultArgs<ExtArgs>
@@ -821,11 +885,13 @@ export type CandidateSelectScalar = {
   aiExperienceYears?: boolean
   aiEducation?: boolean
   status?: boolean
+  interviewAt?: boolean
+  notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type CandidateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "jobPostingId" | "name" | "email" | "resumeUrl" | "resumeText" | "aiMatchScore" | "aiSummary" | "aiSkills" | "aiExperienceYears" | "aiEducation" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["candidate"]>
+export type CandidateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "jobPostingId" | "name" | "email" | "resumeUrl" | "resumeText" | "aiMatchScore" | "aiSummary" | "aiSkills" | "aiExperienceYears" | "aiEducation" | "status" | "interviewAt" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["candidate"]>
 export type CandidateInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   jobPosting?: boolean | Prisma.JobPostingDefaultArgs<ExtArgs>
 }
@@ -854,6 +920,8 @@ export type $CandidatePayload<ExtArgs extends runtime.Types.Extensions.InternalA
     aiExperienceYears: number | null
     aiEducation: string | null
     status: $Enums.CandidateStatus
+    interviewAt: Date | null
+    notes: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["candidate"]>
@@ -1292,6 +1360,8 @@ export interface CandidateFieldRefs {
   readonly aiExperienceYears: Prisma.FieldRef<"Candidate", 'Float'>
   readonly aiEducation: Prisma.FieldRef<"Candidate", 'String'>
   readonly status: Prisma.FieldRef<"Candidate", 'CandidateStatus'>
+  readonly interviewAt: Prisma.FieldRef<"Candidate", 'DateTime'>
+  readonly notes: Prisma.FieldRef<"Candidate", 'String'>
   readonly createdAt: Prisma.FieldRef<"Candidate", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Candidate", 'DateTime'>
 }

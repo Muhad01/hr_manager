@@ -23,7 +23,7 @@ export async function screenCandidate(candidateId: string): Promise<boolean> {
   if (!result) {
     await prisma.candidate.update({
       where: { id: candidateId },
-      data: { status: "NEW" },
+      data: { status: "APPLIED" },
     });
     return false;
   }
@@ -36,7 +36,7 @@ export async function screenCandidate(candidateId: string): Promise<boolean> {
       aiSkills: JSON.stringify(result.skills),
       aiExperienceYears: result.experience_years,
       aiEducation: result.education,
-      status: "SCREENING",
+      status: "APPLIED",
     },
   });
 

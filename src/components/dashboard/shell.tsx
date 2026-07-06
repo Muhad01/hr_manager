@@ -76,11 +76,11 @@ export function DashboardShell({
           </svg>
         </div>
         <h2 className="text-lg font-semibold text-slate-700 dark:text-slate-200 mb-2">
-          Phase 4 Complete
+          HR Platform Ready
         </h2>
         <p className="text-slate-400 max-w-md mx-auto text-sm leading-relaxed">
-          Payroll generation with payslip PDFs and performance review cycles are now available
-          from the sidebar.
+          Full HR suite: recruitment, payroll, reviews, and analytics.
+          Visit Reports for dashboards or Recruitment for the AI resume screener.
         </p>
       </div>
     </div>

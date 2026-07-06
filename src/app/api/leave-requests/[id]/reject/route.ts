@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { prisma } from "@/lib/db";
 import { requireRole } from "@/lib/rbac";
-import { createNotification } from "@/lib/notifications";
+import { notifyLeaveRejected } from "@/lib/notification-events";
 
 // PATCH /api/leave-requests/[id]/reject
 // No balance change on rejection — just update the status
@@ -67,12 +67,7 @@ export async function PATCH(
   });
 
   // Notify the employee — balance is NOT changed
-  await createNotification({
-    userId: leaveRequest.employee.userId,
-    title: "Leave Request Rejected",
-    message: `Your leave request was rejected.${reviewNote ? ` Reason: ${reviewNote}` : ""}`,
-    link: "/employee/leave",
-  });
+  await notifyLeaveRejected(leaveRequest.employee.userId, reviewNote);
 
   return NextResponse.json({ success: true });
 }

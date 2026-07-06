@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { prisma } from "@/lib/db";
 import { requireRole } from "@/lib/rbac";
+import { notifyReviewDue } from "@/lib/notification-events";
 
 // GET /api/review-cycles
 export async function GET() {
@@ -50,7 +51,7 @@ export async function POST(req: NextRequest) {
 
     const employees = await tx.employee.findMany({
       where: { status: "ACTIVE" },
-      select: { id: true },
+      select: { id: true, userId: true },
     });
 
     if (employees.length > 0) {
@@ -63,8 +64,12 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    return created;
+    return { created, employees };
   });
 
-  return NextResponse.json(cycle, { status: 201 });
+  for (const emp of cycle.employees) {
+    void notifyReviewDue(emp.userId, label);
+  }
+
+  return NextResponse.json(cycle.created, { status: 201 });
 }

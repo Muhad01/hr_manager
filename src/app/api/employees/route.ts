@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import { requireRole, scopeQueryToUser } from "@/lib/rbac";
 import { initializeLeaveBalancesForEmployee } from "@/lib/leave-balances";
 import { stripEmployeeSalary } from "@/lib/serialize";
+import { logAudit } from "@/lib/audit";
 
 // GET /api/employees — list employees, scoped by role
 export async function GET() {
@@ -76,7 +77,13 @@ export async function POST(req: NextRequest) {
 
   await initializeLeaveBalancesForEmployee(employee.id);
 
-  void session; // used for audit logging in later phases
+  void logAudit({
+    userId: session.user.id,
+    action: "EMPLOYEE_CREATED",
+    entity: "employee",
+    entityId: employee.id,
+    metadata: { email },
+  });
 
   return NextResponse.json(employee, { status: 201 });
 }

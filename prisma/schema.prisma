@@ -43,9 +43,10 @@ enum JobPostingStatus {
 }
 
 enum CandidateStatus {
-  NEW
-  SCREENING
-  SHORTLISTED
+  APPLIED
+  INTERVIEW
+  OFFER
+  HIRED
   REJECTED
 }
 
@@ -242,11 +243,40 @@ model Candidate {
   aiSkills          String?         @map("ai_skills")
   aiExperienceYears Float?          @map("ai_experience_years")
   aiEducation       String?         @map("ai_education")
-  status            CandidateStatus @default(NEW)
+  status            CandidateStatus @default(APPLIED)
+  interviewAt       DateTime?       @map("interview_at")
+  notes             String?
   createdAt         DateTime        @default(now()) @map("created_at")
   updatedAt         DateTime        @updatedAt @map("updated_at")
 
   @@map("candidates")
+}
+
+// ─── Phase 5 Models (Polish & Deployment) ────────────────────────────────────
+
+model Announcement {
+  id        String    @id @default(cuid())
+  title     String
+  message   String
+  createdBy String    @map("created_by")
+  expiresAt DateTime? @map("expires_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  @@map("announcements")
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  action    String
+  entity    String
+  entityId  String?  @map("entity_id")
+  metadata  String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([entity, entityId])
+  @@index([userId])
+  @@map("audit_logs")
 }
 
 // ─── Phase 4 Models (Payroll & Performance Reviews) ──────────────────────────
